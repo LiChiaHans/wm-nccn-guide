@@ -1,0 +1,1861 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>華氏巨球蛋白血症／淋巴漿細胞淋巴瘤 (WM/LPL) — NCCN v1.2027 臨床速查手冊</title>
+  <style>
+    :root {
+      --bg: #f3f4fa;
+      --surface: #ffffff;
+      --surface-alt: #f8fafc;
+      --border: #d9deee;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --primary: #4338ca;
+      --primary-light: #e0e7ff;
+      --accent: #0891b2;
+      --danger-bg: #fef2f2;
+      --danger-border: #ef4444;
+      --danger-text: #991b1b;
+      --warn-bg: #fffbeb;
+      --warn-border: #f59e0b;
+      --warn-text: #92400e;
+      --ok-bg: #f0fdf4;
+      --ok-border: #22c55e;
+      --ok-text: #166534;
+      --info-bg: #eff6ff;
+      --info-border: #3b82f6;
+      --info-text: #1e40af;
+      --purple-bg: #f5f3ff;
+      --purple-border: #8b5cf6;
+      --purple-text: #5b21b6;
+      --badge-bg: #e2e8f0;
+      --badge-text: #334155;
+      --shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
+      --radius: 12px;
+      --sidebar-w: 295px;
+      --topbar-h: 64px;
+    }
+
+    [data-theme="dark"] {
+      --bg: #0b1120;
+      --surface: #111827;
+      --surface-alt: #1e293b;
+      --border: #293548;
+      --text: #f1f5f9;
+      --text-muted: #94a3b8;
+      --primary: #818cf8;
+      --primary-light: #1e1b4b;
+      --accent: #38bdf8;
+      --danger-bg: #2c1215;
+      --danger-border: #f87171;
+      --danger-text: #fca5a5;
+      --warn-bg: #2b200a;
+      --warn-border: #fbbf24;
+      --warn-text: #fde68a;
+      --ok-bg: #0b2619;
+      --ok-border: #4ade80;
+      --ok-text: #86efac;
+      --info-bg: #0f213d;
+      --info-border: #60a5fa;
+      --info-text: #93c5fd;
+      --purple-bg: #211638;
+      --purple-border: #a78bfa;
+      --purple-text: #ddd6fe;
+      --badge-bg: #1e293b;
+      --badge-text: #cbd5e1;
+      --shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: "Noto Sans TC", "Microsoft JhengHei", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      font-size: 15px;
+    }
+
+    /* Topbar */
+    .topbar {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      height: var(--topbar-h);
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 0 18px;
+      z-index: 100;
+      box-shadow: var(--shadow);
+    }
+    .menu-btn {
+      display: none;
+      background: none;
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 8px;
+      padding: 6px 10px;
+      cursor: pointer;
+      font-size: 18px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 700;
+      font-size: 16px;
+      color: var(--primary);
+      white-space: nowrap;
+    }
+    .brand .ver {
+      font-size: 11px;
+      font-weight: 600;
+      background: var(--primary-light);
+      color: var(--primary);
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+    .portal-link {
+      font-size: 12.5px;
+      color: var(--text-muted);
+      text-decoration: none;
+      border: 1px solid var(--border);
+      padding: 5px 11px;
+      border-radius: 999px;
+      white-space: nowrap;
+      transition: all .15s;
+      font-weight: 500;
+    }
+    .portal-link:hover {
+      color: var(--primary);
+      border-color: var(--primary);
+      background: var(--primary-light);
+    }
+    .who-top-link {
+      font-size: 12.5px;
+      color: var(--primary);
+      text-decoration: none;
+      border: 1px solid var(--primary);
+      background: var(--primary-light);
+      padding: 5px 11px;
+      border-radius: 999px;
+      white-space: nowrap;
+      transition: all .15s;
+      font-weight: 600;
+    }
+    .who-top-link:hover { opacity: 0.88; }
+    .search-wrap {
+      flex: 1;
+      max-width: 380px;
+      margin-left: auto;
+      position: relative;
+    }
+    .search-input {
+      width: 100%;
+      padding: 8px 34px 8px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      font-size: 14px;
+      outline: none;
+      transition: border-color .2s;
+    }
+    .search-input:focus { border-color: var(--accent); }
+    .search-clear {
+      position: absolute;
+      right: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      cursor: pointer;
+      display: none;
+      font-size: 15px;
+    }
+    .search-count {
+      font-size: 12px;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+    .theme-btn {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 999px;
+      padding: 6px 12px;
+      cursor: pointer;
+      font-size: 13px;
+      white-space: nowrap;
+      transition: all .15s;
+    }
+    .theme-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    /* Sidebar */
+    .sidebar {
+      position: fixed;
+      top: var(--topbar-h);
+      left: 0;
+      bottom: 0;
+      width: var(--sidebar-w);
+      background: var(--surface);
+      border-right: 1px solid var(--border);
+      overflow-y: auto;
+      padding: 14px 12px 36px;
+      z-index: 90;
+      transition: transform .25s ease;
+    }
+    .sidebar-home-btn {
+      display: none;
+      width: 100%;
+      text-align: center;
+      margin-bottom: 8px;
+      padding: 8px 12px;
+      border-radius: 8px;
+      background: var(--primary-light);
+      color: var(--primary);
+      font-weight: 600;
+      font-size: 13.5px;
+      text-decoration: none;
+      border: 1px solid var(--primary);
+    }
+    .nav-group-title {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      margin: 14px 10px 6px;
+    }
+    .nav-link {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 10px;
+      border-radius: 8px;
+      color: var(--text);
+      text-decoration: none;
+      font-size: 13.5px;
+      margin-bottom: 2px;
+      transition: background .15s, color .15s;
+    }
+    .nav-link:hover, .nav-link.active {
+      background: var(--primary-light);
+      color: var(--primary);
+      font-weight: 600;
+    }
+    .nav-code {
+      font-size: 10px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      background: var(--badge-bg);
+      color: var(--badge-text);
+      padding: 1px 6px;
+      border-radius: 6px;
+      flex-shrink: 0;
+    }
+
+    /* Main */
+    .main {
+      margin-left: var(--sidebar-w);
+      margin-top: var(--topbar-h);
+      padding: 26px 30px 80px;
+      max-width: 1180px;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, #312e81 0%, #4338ca 55%, #0e7490 100%);
+      color: #ffffff;
+      padding: 26px 28px;
+      border-radius: 16px;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow);
+    }
+    .hero h1 { margin: 0 0 8px; font-size: 24px; line-height: 1.3; }
+    .hero p { margin: 0; opacity: 0.94; font-size: 14px; }
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 14px;
+    }
+    .hero-pill {
+      background: rgba(255,255,255,0.18);
+      color: #ffffff;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 500;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .hero-pill.link-pill {
+      background: rgba(255,255,255,0.28);
+      border: 1px solid rgba(255,255,255,0.45);
+      font-weight: 600;
+    }
+    .hero-pill.link-pill:hover { background: rgba(255,255,255,0.38); }
+
+    /* Quick Jump Chips */
+    .quick-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 22px;
+    }
+    .chip {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 13px;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all .15s;
+    }
+    .chip:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+      background: var(--primary-light);
+    }
+
+    /* WHO 5th inline link pill */
+    .who-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--primary);
+      background: var(--primary-light);
+      border: 1px solid var(--primary);
+      padding: 3px 10px;
+      border-radius: 999px;
+      text-decoration: none;
+      transition: all .15s;
+      white-space: nowrap;
+    }
+    .who-pill:hover {
+      background: var(--primary);
+      color: #ffffff;
+    }
+    [data-theme="dark"] .who-pill:hover { color: #0b1120; }
+
+    /* Sections */
+    section.card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px 26px;
+      margin-bottom: 22px;
+      box-shadow: var(--shadow);
+      scroll-margin-top: calc(var(--topbar-h) + 16px);
+    }
+    .sec-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      border-bottom: 2px solid var(--border);
+      padding-bottom: 12px;
+      margin-bottom: 18px;
+    }
+    .sec-header h2 {
+      margin: 0;
+      font-size: 20px;
+      color: var(--primary);
+    }
+    .sec-tags { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+    .code-tag {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12px;
+      background: var(--primary-light);
+      color: var(--primary);
+      padding: 3px 9px;
+      border-radius: 6px;
+      font-weight: 600;
+    }
+    h3 {
+      font-size: 16px;
+      margin: 20px 0 10px;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    h4 {
+      font-size: 14.5px;
+      margin: 14px 0 6px;
+      color: var(--primary);
+    }
+    p { margin: 8px 0; }
+    ul, ol { margin: 6px 0 12px; padding-left: 22px; }
+    li { margin-bottom: 5px; }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.9em;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      padding: 1px 5px;
+      border-radius: 5px;
+    }
+
+    /* Callouts */
+    .callout {
+      border-left: 4px solid var(--info-border);
+      background: var(--info-bg);
+      color: var(--info-text);
+      padding: 12px 15px;
+      border-radius: 0 10px 10px 0;
+      margin: 14px 0;
+      font-size: 14px;
+    }
+    .callout.danger {
+      border-color: var(--danger-border);
+      background: var(--danger-bg);
+      color: var(--danger-text);
+    }
+    .callout.warn {
+      border-color: var(--warn-border);
+      background: var(--warn-bg);
+      color: var(--warn-text);
+    }
+    .callout.ok {
+      border-color: var(--ok-border);
+      background: var(--ok-bg);
+      color: var(--ok-text);
+    }
+    .callout.purple {
+      border-color: var(--purple-border);
+      background: var(--purple-bg);
+      color: var(--purple-text);
+    }
+    .callout strong { font-weight: 700; }
+
+    /* Badges */
+    .badge {
+      display: inline-block;
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 999px;
+      vertical-align: middle;
+      margin-left: 4px;
+    }
+    .b-cat1 { background: #dcfce7; color: #166534; }
+    .b-cat2b { background: #fef3c7; color: #92400e; }
+    .b-pref { background: #dbeafe; color: #1e40af; }
+    .b-new { background: #f3e8ff; color: #6b21a8; }
+    .b-warn { background: #fee2e2; color: #991b1b; }
+    [data-theme="dark"] .b-cat1 { background: #14532d; color: #86efac; }
+    [data-theme="dark"] .b-cat2b { background: #78350f; color: #fde68a; }
+    [data-theme="dark"] .b-pref { background: #1e3a8a; color: #93c5fd; }
+    [data-theme="dark"] .b-new { background: #4c1d95; color: #ddd6fe; }
+    [data-theme="dark"] .b-warn { background: #7f1d1d; color: #fca5a5; }
+
+    /* Grids */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      margin: 12px 0;
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      margin: 12px 0;
+    }
+    .box {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 16px;
+    }
+    .box h4 { margin-top: 0; }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      margin: 12px 0;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+    }
+    th, td {
+      padding: 9px 11px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    th {
+      background: var(--surface-alt);
+      font-weight: 700;
+      color: var(--primary);
+      white-space: nowrap;
+    }
+    tr:last-child td { border-bottom: none; }
+    tbody tr:hover { background: var(--surface-alt); }
+
+    /* Tabs */
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 16px;
+      padding-bottom: 8px;
+    }
+    .tab-btn {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 7px 14px;
+      border-radius: 8px;
+      font-size: 13.5px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all .15s;
+    }
+    .tab-btn.active {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+      font-weight: 600;
+    }
+    [data-theme="dark"] .tab-btn.active { color: #0b1120; }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+
+    /* Flow steps */
+    .flow-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: stretch;
+      gap: 10px;
+      margin: 12px 0;
+    }
+    .flow-step {
+      flex: 1 1 200px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--primary);
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-size: 13.5px;
+    }
+    .flow-step .step-label {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--primary);
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+
+    /* Interactive Tools */
+    .calc-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 10px;
+      margin: 12px 0 14px;
+    }
+    .calc-field label {
+      display: block;
+      font-size: 12.5px;
+      font-weight: 600;
+      margin-bottom: 4px;
+      color: var(--text);
+    }
+    .calc-field select, .calc-field input {
+      width: 100%;
+      padding: 7px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 13px;
+    }
+
+    /* WHO Cards Grid */
+    .who-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 12px;
+      margin: 12px 0;
+    }
+    .who-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 6px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--primary);
+      border-radius: 10px;
+      padding: 12px 14px;
+      text-decoration: none;
+      color: var(--text);
+      transition: all .15s;
+    }
+    .who-card:hover {
+      border-color: var(--primary);
+      background: var(--primary-light);
+      transform: translateY(-1px);
+    }
+    .who-card .wc-title { font-weight: 700; font-size: 14px; color: var(--primary); }
+    .who-card .wc-sub { font-size: 12.5px; color: var(--text-muted); }
+
+    mark.hl {
+      background: #fde047;
+      color: #0f172a;
+      padding: 0 2px;
+      border-radius: 3px;
+    }
+
+    /* Back to top */
+    #topBtn {
+      position: fixed;
+      right: 22px;
+      bottom: 22px;
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      border-radius: 999px;
+      padding: 10px 15px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      display: none;
+      box-shadow: var(--shadow);
+      z-index: 95;
+    }
+    [data-theme="dark"] #topBtn { color: #0b1120; }
+
+    .footer-note {
+      font-size: 12.5px;
+      color: var(--text-muted);
+      text-align: center;
+      margin-top: 28px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+    }
+
+    @media (max-width: 1024px) {
+      .who-top-link { display: none; }
+    }
+    @media (max-width: 960px) {
+      .menu-btn { display: inline-block; }
+      .portal-link { display: none; }
+      .sidebar-home-btn { display: block; }
+      .sidebar {
+        transform: translateX(-100%);
+        box-shadow: var(--shadow);
+      }
+      .sidebar.open { transform: translateX(0); }
+      .main {
+        margin-left: 0;
+        padding: 20px 16px 70px;
+      }
+      .grid-2, .grid-3 { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Topbar -->
+  <header class="topbar">
+    <button class="menu-btn" id="menuBtn" aria-label="開啟目錄">☰</button>
+    <div class="brand">
+      <span>🩸 華氏巨球蛋白血症 (WM/LPL)</span>
+      <span class="ver">NCCN v1.2027</span>
+    </div>
+    <a class="portal-link" href="https://lichiahans.github.io/hematology-portal/" title="回到血液科臨床資源入口網首頁">🏠 回到首頁</a>
+    <a class="who-top-link" href="https://lichiahans.github.io/who5-hematolymphoid-guide/#ch4-m-lpl" target="_blank" rel="noopener" title="開啟 WHO 第 5 版 LPL / WM 分類標準">🌳 WHO 5th LPL/WM</a>
+    <div class="search-wrap">
+      <input type="text" id="searchInput" class="search-input" placeholder="全文搜尋：MYD88、CXCR4、Zanubrutinib、Pirtobrutinib、SLCA、BNS..." aria-label="搜尋指引內容" />
+      <button class="search-clear" id="searchClear" aria-label="清除搜尋">✕</button>
+    </div>
+    <span class="search-count" id="searchCount"></span>
+    <button class="theme-btn" id="themeBtn" title="切換淺色／深色模式">🌙 深色</button>
+  </header>
+
+  <!-- Sidebar Navigation -->
+  <aside class="sidebar" id="sidebar" aria-label="章節快速導覽">
+    <a class="sidebar-home-btn" href="https://lichiahans.github.io/hematology-portal/">🏠 回到首頁（血液科入口網）</a>
+    <a class="sidebar-home-btn" href="https://lichiahans.github.io/who5-hematolymphoid-guide/#ch4-m-lpl" target="_blank" rel="noopener">🌳 WHO 5th LPL/WM 分類 ↗</a>
+
+    <div class="nav-group-title">更新、診斷與分期</div>
+    <a class="nav-link" href="#updates"><span>🆕 v1.2027 改版更新重點</span><span class="nav-code">UPDATES</span></a>
+    <a class="nav-link" href="#diagnosis"><span>🔬 診斷標準與初始評估</span><span class="nav-code">WM/LPL-1/A</span></a>
+    <a class="nav-link" href="#staging-asym"><span>📊 MSS-WM 分期與無症狀追蹤</span><span class="nav-code">WM/LPL-2/A</span></a>
+
+    <div class="nav-group-title">系統性治療與復發處置</div>
+    <a class="nav-link" href="#general-principles"><span>🛡️ 治療總則、血漿置換與預防</span><span class="nav-code">WM/LPL-B1</span></a>
+    <a class="nav-link" href="#primary-tx"><span>💊 一線治療與後續追蹤</span><span class="nav-code">WM/LPL-3/B2</span></a>
+    <a class="nav-link" href="#previously-treated"><span>🔄 曾治療／復發與移植</span><span class="nav-code">WM/LPL-B3</span></a>
+
+    <div class="nav-group-title">療效標準與特殊併發症</div>
+    <a class="nav-link" href="#response"><span>🎯 IWWM-11 療效標準與判定器</span><span class="nav-code">WM/LPL-C</span></a>
+    <a class="nav-link" href="#amyloidosis"><span>🫀 WM 相關類澱粉沉積症</span><span class="nav-code">WM/AL-1</span></a>
+    <a class="nav-link" href="#bns"><span>🧠 Bing-Neel 症候群 (BNS)</span><span class="nav-code">BNS-1</span></a>
+
+    <div class="nav-group-title">分類對照與參考</div>
+    <a class="nav-link" href="#who-abbr"><span>🌳 WHO 5th 連結與縮寫表</span><span class="nav-code">WHO5/ABBR</span></a>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="main" id="contentRoot">
+    <!-- Hero -->
+    <div class="hero">
+      <h1>華氏巨球蛋白血症／淋巴漿細胞淋巴瘤 (WM/LPL) 臨床速查手冊</h1>
+      <p>依據 NCCN Clinical Practice Guidelines in Oncology: Waldenström Macroglobulinemia / Lymphoplasmacytic Lymphoma (Version 1.2027 — August 11, 2026) 完整繁體中文整理與翻譯，涵蓋 MYD88/CXCR4/TP53 分子檢測、MSS-WM 預後計算機、無症狀追蹤、血漿置換與 IgM Flare 處置、一線／復發 BTKi 策略、IWWM-11 療效判定、WM 相關類澱粉沉積症 (WM/AL-1) 與 Bing-Neel 症候群 (BNS-1)。</p>
+      <div class="hero-meta">
+        <span class="hero-pill">📅 NCCN v1.2027 (2026/08/11)</span>
+        <span class="hero-pill">📊 MSS-WM 風險計算機</span>
+        <span class="hero-pill">🩸 高 IgM 決策速檢</span>
+        <span class="hero-pill">🎯 IWWM-11 療效判定器</span>
+        <span class="hero-pill">⌨️ 按 / 快速全文檢索</span>
+        <a class="hero-pill link-pill" href="https://lichiahans.github.io/who5-hematolymphoid-guide/#ch4-m-lpl" target="_blank" rel="noopener">🌳 WHO 5th LPL / WM ↗</a>
+        <a class="hero-pill link-pill" href="https://lichiahans.github.io/who5-hematolymphoid-guide/#ch4-dep-hcd" target="_blank" rel="noopener">🌳 WHO 5th AL Amyloidosis ↗</a>
+      </div>
+    </div>
+
+    <!-- Quick Jump Chips -->
+    <div class="quick-bar">
+      <a class="chip" href="#updates">🆕 v1.2027 更新</a>
+      <a class="chip" href="#diagnosis">🔬 診斷 &amp; MYD88/CXCR4</a>
+      <a class="chip" href="#staging-asym">📊 MSS-WM &amp; 無症狀追蹤</a>
+      <a class="chip" href="#general-principles">🛡️ 血漿置換 &amp; 預防用藥</a>
+      <a class="chip" href="#primary-tx">💊 一線治療 (Zanu / BR)</a>
+      <a class="chip" href="#previously-treated">🔄 復發難治 (Pirto / Ven / Lonca)</a>
+      <a class="chip" href="#response">🎯 IWWM-11 療效標準</a>
+      <a class="chip" href="#amyloidosis">🫀 WM 相關類澱粉 (WM/AL-1)</a>
+      <a class="chip" href="#bns">🧠 Bing-Neel 症候群 (BNS-1)</a>
+      <a class="chip" href="#who-abbr">🌳 WHO 5th &amp; 縮寫</a>
+    </div>
+
+    <!-- 1. UPDATES -->
+    <section class="card" id="updates">
+      <div class="sec-header">
+        <h2>🆕 NCCN Version 1.2027 改版更新重點</h2>
+        <div class="sec-tags">
+          <span class="code-tag">UPDATES</span>
+          <span class="badge b-new">2026/08/11 最新版</span>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="box">
+          <h4>🔬 診斷、分子檢測與一般原則更新</h4>
+          <ul>
+            <li><strong>WM/LPL-1 必做檢查 (Essential) 升級</strong>：
+              <ul>
+                <li>影像學：胸／腹／骨盆 CT ± 顯影劑及／或<strong>全身 FDG-PET/CT</strong>（可行時）。</li>
+                <li>分子檢測：骨髓 <code>MYD88 L265P</code> 明確採用 <strong>ASO-PCR</strong>（等位基因特異性寡核苷酸 PCR）。</li>
+                <li><strong>新增必考項目</strong>：考慮以 <strong>NGS</strong> 檢測 <code>CXCR4</code> 與 <code>TP53</code> 突變，並以 <strong>FISH</strong> 檢測 <code>del(17p)</code>（<code>CXCR4</code> 與 <code>TP53</code> 皆會影響 <strong>BTKi</strong> 療效反應，不再僅限 ibrutinib）。</li>
+              </ul>
+            </li>
+            <li><strong>WM/LPL-1 選配檢查</strong>：新增<strong>血清游離輕鏈 (FLC) 檢測</strong>；移除原列於選配之單獨 <code>CXCR4</code> 檢測（已移至 Essential）。</li>
+            <li><strong>類澱粉警示擴大 (Footnote h)</strong>：凡出現周邊神經病變、腎病症候群或不明原因心臟問題者，均須排除類澱粉沉積症。</li>
+            <li><strong>WM/LPL-B1 預防與毒性</strong>：<strong>帶狀皰疹預防 (Herpes zoster)</strong> 擴大涵蓋所有接受蛋白酶體抑制劑、<strong>單株抗體</strong>及核苷類似物之病人；Carfilzomib 全面警示心肺毒性。</li>
+          </ul>
+        </div>
+
+        <div class="box">
+          <h4>💊 復發治療架構重整、SLCA 新專章與 BNS 更新</h4>
+          <ul>
+            <li><strong>WM/LPL-B3 復發／曾治療 (Previously Treated) 大改版</strong>：
+              <ul>
+                <li>依過去暴露史拆分為三大表：<strong>① 曾用共價 BTKi 或 BTKi 禁忌</strong>、<strong>② 未曾用共價 BTKi</strong>、<strong>③ 造血幹細胞移植 (HCT)</strong>。</li>
+                <li>曾用 BTKi 組 Other Recommended 新增：<code>Bortezomib/Cyclophosphamide/Dexamethasone + Rituximab</code>、<code>Carfilzomib/Dexamethasone + Rituximab</code>。</li>
+                <li>曾用 BTKi 組 Useful in Certain Circumstances 新增：<strong><code>Loncastuximab tesirine-lpyl</code></strong>（BTKi 與 rituximab 療程後，適用高風險疾病）。</li>
+                <li><strong>移除療程</strong>：<code>Fludarabine/Cyclophosphamide + Rituximab (FCR)</code>。</li>
+              </ul>
+            </li>
+            <li><strong>全新專章 <code>WM/AL-1</code></strong>：<strong>WM 相關全身性輕鏈類澱粉沉積症 (SLCA)</strong> 專屬一線與復發治療表（一線禁用 BTKi）。</li>
+            <li><strong>BNS-1 Bing-Neel 症候群</strong>：Other Recommended <strong>新增 <code>Pirtobrutinib</code></strong>；<code>Methotrexate</code> 移至 Useful in Certain Circumstances；強調顯影劑腦部＋全脊髓 MRI 與 CSF <code>MYD88 L265P</code> ASO-PCR。</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="callout ok">
+        <strong>證據等級總則：</strong>除非另有標註（如 <span class="badge b-cat1">Category 1</span>），本指引所有建議均為 <strong>NCCN Category 2A</strong>，所有列示方案均屬適當選擇。NCCN 強烈鼓勵於可行時優先參與臨床試驗。
+      </div>
+    </section>
+
+    <!-- 2. DIAGNOSIS & WORKUP -->
+    <section class="card" id="diagnosis">
+      <div class="sec-header">
+        <h2>🔬 診斷標準、免疫表型與初始評估 (Workup)</h2>
+        <div class="sec-tags">
+          <span class="code-tag">WM/LPL-1</span>
+          <span class="code-tag">WM/LPL-1A</span>
+          <span class="code-tag">WM/LPL-A</span>
+          <a class="who-pill" href="https://lichiahans.github.io/who5-hematolymphoid-guide/#ch4-m-lpl" target="_blank" rel="noopener">🌳 WHO 5th LPL/WM ↗</a>
+          <a class="who-pill" href="https://lichiahans.github.io/who5-hematolymphoid-guide/#ch4-mgus" target="_blank" rel="noopener">🌳 WHO 5th IgM MGUS ↗</a>
+          <a class="who-pill" href="https://lichiahans.github.io/who5-hematolymphoid-guide/#ch4-cad" target="_blank" rel="noopener">🌳 WHO 5th CAD ↗</a>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="box">
+          <h4>1. WHO 與 IWWM 診斷要件 (WM/LPL-A)</h4>
+          <ul>
+            <li><strong>淋巴漿細胞淋巴瘤 (LPL)</strong>：由小 B 淋巴球、漿細胞樣淋巴球 (plasmacytoid lymphocytes) 與漿細胞構成之腫瘤，通常侵犯骨髓，有時侵犯淋巴結與脾臟，且不符合其他可伴漿細胞分化之小 B 細胞淋巴瘤（如 MZL、CLL/SLL）。</li>
+            <li><strong>華氏巨球蛋白血症 (WM)</strong>：<strong>具骨髓侵犯之 LPL</strong> ＋ <strong>任何濃度之血清 IgM 單株蛋白</strong>（瀰漫性、間質性或結節性骨髓浸潤）。</li>
+            <li><strong>病理複閱要件</strong>：須由血液病理科複閱所有玻片及至少一個具代表性之石蠟塊（若會診檢體無法確診須重新切片）；須有足夠組織供免疫分型。</li>
+            <li><strong>典型免疫表型</strong>：<code>CD19+</code>、<code>CD20+</code>、<code>sIgM+</code>（通常 <code>CD22+</code>、<code>CD5−</code>、<code>CD10−</code>、<code>CD23−</code>）。
+              <br><em>⚠️ <strong>10%–20% 案例可表現 CD5、CD10 或 CD23</strong>，此現象<strong>不排除 WM/LPL 診斷</strong>。</em>
+            </li>
+            <li><strong>非 IgM 型 LPL（&lt;5%）</strong>：包含 IgG、IgA、單純血清 FLC 或非分泌型；治療原則比照 IgM-LPL，但較少引起高黏稠度症候群或自體免疫神經病變。務必與 <strong>IgM MGUS</strong> 及 <strong>IgM 多發性骨髓瘤</strong>鑑別。</li>
+          </ul>
+        </div>
+
+        <div class="box">
+          <h4>2. 關鍵分子基因檢測 (WM/LPL-1 / 1A)</h4>
+          <ul>
+            <li><strong><code>MYD88 L265P</code>（骨髓 ASO-PCR，必做）</strong>：
+              <ul>
+                <li>存在於 <strong>&gt;90%</strong> WM 病人，極有助於與 IgM 骨髓瘤、MZL 及原發性冷凝集素病 (CAD) 鑑別。</li>
+                <li>約 <strong>&lt;10%</strong> 為 <code>MYD88</code> 野生型 (wild-type)；若符合其他臨床病理標準，<strong>不可因陰性而排除 WM 診斷</strong>。</li>
+              </ul>
+            </li>
+            <li><strong><code>CXCR4</code> 與 <code>TP53</code> 突變 (NGS) + <code>del(17p)</code> (FISH)</strong> <span class="badge b-new">v1.2027 新增必考</span>：
+              <ul>
+                <li><code>CXCR4</code> 突變見於 <strong>≤40%</strong> 病人，常伴隨較高 IgM 與侵襲性表現，會降低 BTKi（特別是 ibrutinib 單藥）之反應深度與速度；<code>Zanubrutinib</code> 或 <code>Ibrutinib + Rituximab</code> 對此族群較有優勢。</li>
+                <li><code>TP53</code> 突變／<code>del(17p)</code> 亦影響 BTKi 療效與預後。</li>
+              </ul>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <h3>📋 初始評估檢查清單 (WM/LPL-1)</h3>
+      <div class="grid-2">
+        <div class="box">
+          <h4>✅ 必做檢查 (Essential)</h4>
+          <ul>
+            <li>病史與理學檢查（老年病人應考量<strong>衰弱評估 Frailty assessment</strong>）。</li>
+            <li>CBC + 白血球分類 + 血小板、<strong>周邊血抹片</strong>。</li>
+            <li>CMP（BUN/Cr、電解質、白蛋白、鈣、LFTs）與 <strong>肌酸酐清除率 (CrCl)</strong>。</li>
+            <li>血清尿酸、<strong>LDH</strong>、<strong>β2-微球蛋白 (β2-microglobulin)</strong>。</li>
+            <li>血清定量免疫球蛋白 (IgG/IgA/IgM)、<strong>SPEP</strong>、<strong>SIFE</strong>。</li>
+            <li><strong>單側骨髓抽吸與切片</strong>（含 IHC 及／或多參數流式細胞儀）。</li>
+            <li>胸／腹／骨盆 CT ± 顯影劑 及／或 <strong>全身 FDG-PET/CT</strong>（可行時）。</li>
+            <li>骨髓 <code>MYD88 L265P</code> <strong>ASO-PCR</strong>；考慮 <code>CXCR4</code>/<code>TP53</code> NGS 與 <code>del(17p)</code> FISH。</li>
+          </ul>
+        </div>
+
+        <div class="box">
+          <h4>🔎 特定情境選配檢查 (Useful in Certain Circumstances)</h4>
+          <ul>
+            <li><strong>血清黏稠度 (Serum viscosity)</strong>：常 &gt;1.8 cP，典型症狀出現於 <strong>&gt;4.0 cP</strong>，但部分病人較低數值即有視網膜出血，<strong>不可作為唯一介入依據</strong>。</li>
+            <li><strong>眼底視網膜檢查</strong>：若 <strong>IgM ≥3.0 g/dL</strong> 或疑似高黏稠度。</li>
+            <li><strong>病毒篩檢</strong>：<strong>HBV</strong>（計畫用 rituximab 必測）、<strong>HCV</strong>（疑冷凝球蛋白血症）、HIV。</li>
+            <li><strong>冷凝球蛋白比容 (Cryocrit)</strong>：高達 20% 檢出（≤5% 有症狀）；<strong>若陽性，初次與後續所有血清 IgM 檢體均須於「溫浴條件 (warm conditions)」下檢測</strong>，避免偽低值！</li>
+            <li><strong>冷凝集素 (Cold agglutinins)</strong>：&lt;10% 病人（滴度常 &gt;1:1000），可致慢性溶血；須與原發性 CAD 鑑別。</li>
+            <li><strong>凝血／vWD 檢測</strong>：有異常瘀青或出血時（排除後天性 von Willebrand 症候群）。</li>
+            <li><strong>神經病變與類澱粉評估</strong>：神經內科會診、<code>Anti-MAG</code>（感覺型）／<code>Anti-GM1</code>（運動型）、NCS/EMG；脂肪墊採檢及／或骨髓剛果紅染色（周邊神經病變、腎病症候群或不明原因心臟病須排除類澱粉）、質譜分型 (Mass spectrometry)。</li>
+            <li><strong>尿液與輕鏈</strong>：24 小時尿液總蛋白、UPEP、UIFE；<strong>血清游離輕鏈 (FLC)</strong> <span class="badge b-new">v1.2027 新</span>。</li>
+            <li><strong>CNS 症狀</strong>：轉查 <a href="#bns">Bing-Neel 症候群 (BNS-1)</a>。</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. STAGING & ASYMPTOMATIC -->
+    <section class="card" id="staging-asym">
+      <div class="sec-header">
+        <h2>📊 MSS-WM 預後分期、無症狀追蹤與治療適應症</h2>
+        <div class="sec-tags">
+          <span class="code-tag">WM/LPL-A</span>
+          <span class="code-tag">WM/LPL-2</span>
+        </div>
+      </div>
+
+      <h3>🧮 互動工具 1：改良型華氏巨球蛋白血症分期系統 (MSS-WM, JCO 2024)</h3>
+      <p>NCCN 專家小組目前推薦以經外部驗證之 <strong>MSS-WM</strong> 取代傳統 IPSS-WM 作為一線治療前風險分層：</p>
+
+      <div class="box">
+        <div class="calc-grid">
+          <div class="calc-field">
+            <label for="mssAge">年齡 (Age)</label>
+            <select id="mssAge">
+              <option value="0">≤ 65 歲（0 分）</option>
+              <option value="1">66 – 75 歲（+1 分）</option>
+              <option value="2">&gt; 75 歲（+2 分）</option>
+            </select>
+          </div>
+          <div class="calc-field">
+            <label for="mssLdh">血清 LDH</label>
+            <select id="mssLdh">
+              <option value="0">正常（0 分）</option>
+              <option value="2">升高 Elevated（+2 分）</option>
+            </select>
+          </div>
+          <div class="calc-field">
+            <label for="mssAlb">血清白蛋白 (Albumin)</label>
+            <select id="mssAlb">
+              <option value="0">≥ 3.5 g/dL（0 分）</option>
+              <option value="1">&lt; 3.5 g/dL（+1 分）</option>
+            </select>
+          </div>
+        </div>
+        <div id="mssOutput" class="callout ok" style="margin-bottom:0;"></div>
+      </div>
+
+      <h3>👀 無症狀或輕微症狀 WM 追蹤策略 (WM/LPL-2)</h3>
+      <div class="callout info">
+        <strong>核心原則：</strong>僅對<strong>有症狀</strong>病人啟動治療，因為未治療之無症狀 WM 病人存活期與同年齡性別之一般族群相當。無症狀進展風險可使用官方線上計算機（<a href="https://www.awmrisk.com" target="_blank" rel="noopener">www.awmrisk.com</a>）輸入<strong>四項同步數值</strong>：骨髓侵犯比例 (%)、血清 IgM (mg/dL)、β2-微球蛋白 (mg/L)、血清白蛋白 (g/dL)。
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>無症狀風險層級</th>
+              <th>中位進展至有症狀時間</th>
+              <th>追蹤頻率</th>
+              <th>追蹤檢查項目</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span class="badge b-cat1">Low Risk 低風險</span></td>
+              <td><strong>9.2 年</strong></td>
+              <td>每 <strong>12 個月</strong></td>
+              <td rowspan="3">CBC、CMP、SPEP、血清定量免疫球蛋白<br><em>（若血清 IgM &gt;3000 mg/dL，每年安排一次眼底視網膜檢查）</em></td>
+            </tr>
+            <tr>
+              <td><span class="badge b-cat2b">Intermediate Risk 中風險</span></td>
+              <td><strong>4.8 年</strong></td>
+              <td>每 <strong>6 個月</strong></td>
+            </tr>
+            <tr>
+              <td><span class="badge b-warn">High Risk 高風險</span></td>
+              <td><strong>1.8 年</strong></td>
+              <td>每 <strong>3 個月</strong></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>🚨 啟動治療適應症 (Indications for Treatment, WM/LPL-1 / 2)</h3>
+      <div class="grid-2">
+        <div class="box">
+          <h4>✅ 疾病相關症狀（須先排除共病所致）</h4>
+          <ul>
+            <li><strong>高黏稠度症候群 (Hyperviscosity)</strong>（視力模糊、黏膜出血、神經症狀）</li>
+            <li><strong>周邊神經病變 (Neuropathy)</strong>（由 WM 引起者）</li>
+            <li><strong>器官腫大 (Organomegaly)</strong> 或 <strong>巨大淋巴結腫大 (Bulky adenopathy)</strong></li>
+            <li><strong>類澱粉沉積症 (Amyloidosis)</strong> → 轉見 <a href="#amyloidosis">WM/AL-1</a></li>
+            <li><strong>有症狀之冷凝集素病 (Cold agglutinin disease)</strong> 或 <strong>冷凝球蛋白血症 (Cryoglobulinemia)</strong></li>
+            <li><strong>貧血及其他疾病相關血球低下</strong></li>
+            <li><strong>B 症狀</strong>（發燒、盜汗、體重減輕）</li>
+          </ul>
+        </div>
+        <div class="box">
+          <h4>🩸 無症狀高 IgM 門檻與常見誤區</h4>
+          <ul>
+            <li><strong>無症狀但血清 IgM &gt;6000 mg/dL</strong> → <strong>建議啟動治療</strong>（預防突發高黏稠度風險）。</li>
+            <li><strong>非治療適應症</strong>：
+              <ul>
+                <li>單純檢出冷凝集素或冷凝球蛋白但<strong>無症狀</strong>。</li>
+                <li>IgM 升高但 ≤6000 mg/dL 且無相關症狀。</li>
+              </ul>
+            </li>
+            <li><strong>轉化為侵襲性淋巴瘤</strong>：參照 <a href="https://lichiahans.github.io/bcell-lymphoma-nccn-guide/#sec-htbcel" target="_blank" rel="noopener">B 細胞淋巴瘤個論：高惡性度轉化 ↗</a>。</li>
+          </ul>
+        </div>
+      </div>
+
+      <h3>⚡ 互動工具 2：血清 IgM 數值臨床行動速檢</h3>
+      <div class="box">
+        <div class="calc-grid">
+          <div class="calc-field">
+            <label for="igmLevel">目前血清 IgM 濃度 (mg/dL)</label>
+            <input type="number" id="igmLevel" value="3500" min="0" step="100" />
+          </div>
+          <div class="calc-field">
+            <label for="igmSymp">是否合併高黏稠度／嚴重冷凝球蛋白症狀？</label>
+            <select id="igmSymp">
+              <option value="no">否（無明顯高黏稠度症狀）</option>
+              <option value="yes">是（視力變化、出血、神經症狀或嚴重冷凝症狀）</option>
+            </select>
+          </div>
+          <div class="calc-field">
+            <label for="igmRitux">是否計畫使用含 Rituximab 療程？</label>
+            <select id="igmRitux">
+              <option value="yes">是（含 Rituximab）</option>
+              <option value="no">否（如 BTKi 單藥）</option>
+            </select>
+          </div>
+        </div>
+        <div id="igmOutput" class="callout warn" style="margin-bottom:0;"></div>
+      </div>
+    </section>
+
+    <!-- 4. GENERAL PRINCIPLES -->
+    <section class="card" id="general-principles">
+      <div class="sec-header">
+        <h2>🛡️ 系統性治療總則、血漿置換與感染預防</h2>
+        <div class="sec-tags">
+          <span class="code-tag">WM/LPL-B (1 of 4)</span>
+          <span class="code-tag">WM/LPL-3</span>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="box">
+          <h4>🩸 血漿置換術 (Plasmapheresis) 黃金守則</h4>
+          <ul>
+            <li><strong>緊急適應症</strong>：有症狀之高黏稠度症候群或嚴重冷凝球蛋白相關症狀 → <strong>立即優先執行血漿置換</strong>，隨後儘速展開系統性治療。</li>
+            <li><strong>預防 Rituximab-related IgM Flare</strong>：
+              <ul>
+                <li>計畫給予 rituximab 且 <strong>IgM ≥4000 mg/dL</strong>（即使無症狀）或有高黏稠度症狀者，應於用藥前考慮血漿置換，或於初期療程<strong>暫緩 rituximab</strong>。</li>
+                <li>治療期間若 IgM 再次 ≥4000 mg/dL 或高黏稠度復發，應再次評估血漿置換。</li>
+              </ul>
+            </li>
+            <li><strong>輸血順序警語</strong>：若需輸注紅血球 (RBC)，務必於<strong>血漿置換後</strong>執行，以免加重血液黏稠度負荷。</li>
+            <li><strong>冷凝球蛋白處置</strong>：若有冷沉澱物或冷凝球蛋白，分離過程須使用<strong>血液加溫器 (Blood warmers)</strong>。</li>
+          </ul>
+        </div>
+
+        <div class="box">
+          <h4>🦠 感染篩檢與預防用藥 (Prophylaxis)</h4>
+          <ul>
+            <li><strong>病毒篩檢</strong>：依臨床需求篩檢 HIV、HBV、HCV。</li>
+            <li><strong>HBV 再活化預防</strong>：
+              <ul>
+                <li><strong>HBsAg+</strong> 接受 anti-CD20 治療者 → 建議預防性使用 <strong>Entecavir</strong>（若 HBV PCR+ 屬活動性感染，則為治療而非預防）。</li>
+                <li><strong>HBcAb+</strong>（已痊癒感染）→ 首選抗病毒預防；若同時具<strong>高滴度 HBsAb</strong>，亦可採序列 HBV 病毒量監測，一旦檢出 DNA 立即投藥。</li>
+              </ul>
+            </li>
+            <li><strong>帶狀皰疹預防 (Herpes Zoster)</strong> <span class="badge b-new">v1.2027 擴大</span>：所有接受<strong>蛋白酶體抑制劑 (PI)、單株抗體、核苷類似物</strong>治療之病人皆應給予。</li>
+            <li><strong>肺囊蟲肺炎 (PJP) 預防</strong>：接受 <code>Bendamustine/Rituximab (BR)</code> 者應考慮給予。</li>
+            <li><strong>IgG 監測</strong>：WM 治療常耗竭血清 IgG，應密切監測並依感染指引考慮補充 IVIG。</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="box">
+          <h4>⚠️ 藥物毒性、給藥與幹細胞保護</h4>
+          <ul>
+            <li><strong>移植候選人 (HCT Candidates)</strong>：採集幹細胞前應避免暴露於<strong>核苷類似物</strong>（fludarabine、cladribine）或持續口服烷化劑（損傷幹細胞、增加疾病轉化與 MDS/AML 風險）。</li>
+            <li><strong>BTKi 停藥反彈 (IgM Rebound)</strong>：停用 BTKi 後可能發生 IgM 快速上升；建議持續用藥直至銜接下一線治療，或停藥後嚴密監測 IgM。</li>
+            <li><strong>蛋白酶體抑制劑給藥原則</strong>：
+              <ul>
+                <li><code>Bortezomib</code>：首選<strong>皮下注射 (SC)</strong>、<strong>每週一次 (weekly)</strong>，大幅降低周邊神經病變（每週一次 Gr3 神經病變約 7–10%，每週兩次高達 30%）。</li>
+                <li><code>Carfilzomib</code>：首選每週一次；具潛在<strong>心肺毒性</strong>，須密切監測。</li>
+                <li><code>Vincristine</code>（如 R-CHOP）亦具高周邊神經病變風險，基線已有神經病變者應避用。</li>
+              </ul>
+            </li>
+          </ul>
+        </div>
+
+        <div class="box">
+          <h4>🔄 生物製劑替代原則 (Substitutions)</h4>
+          <ul>
+            <li><strong>生物相似藥 (Biosimilar)</strong>：FDA 核准之生物相似藥皆可作為任何推薦系統性生物製劑之適當替代。</li>
+            <li><strong>皮下劑型 Rituximab</strong>：病人完成首次完整靜脈輸注 rituximab 後，後續療程可改用皮下注射 <code>Rituximab + Hyaluronidase</code>。</li>
+            <li><strong>Rituximab 不耐受替代</strong>：無法耐受 rituximab 者，可考慮改用 <strong><code>Obinutuzumab</code></strong>（Phase II ORR 52.2%、≥VGPR 21.7%）。</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. PRIMARY THERAPY & FOLLOW-UP -->
+    <section class="card" id="primary-tx">
+      <div class="sec-header">
+        <h2>💊 一線治療方案與後續追蹤管理</h2>
+        <div class="sec-tags">
+          <span class="code-tag">WM/LPL-3</span>
+          <span class="code-tag">WM/LPL-B (2 of 4)</span>
+        </div>
+      </div>
+
+      <div class="callout warn">
+        <strong>治療目標核心：</strong>治療意圖以<strong>緩解症狀與防止器官損傷</strong>為主，並非單純追求 IgM 數值下降或達到 CR（除非有症狀性高黏稠度）。對於神經病變病人，<strong>「症狀不再惡化（穩定）」</strong>本身即為合理目標，因神經修復需較長時間。
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th style="width:18%">推薦等級</th>
+              <th style="width:36%">一線治療方案 (Primary Therapy)</th>
+              <th>臨床關鍵實證與注意事項</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span class="badge b-pref">Preferred 首選</span></td>
+              <td>
+                <strong>Zanubrutinib</strong> <span class="badge b-cat1">Cat 1</span><br>
+                <small style="color:var(--danger-text)">⚠️ 不可用於 LPL 相關類澱粉沉積症一線</small>
+              </td>
+              <td>
+                <strong>ASPEN Phase III</strong>（vs ibrutinib）：42 個月 PFS 78% vs 70%；<strong>心房顫動顯著更低 (4% vs 17%)</strong>；對 <strong><code>CXCR4</code> 突變</strong>族群 VGPR (21% vs 10%) 與 42m PFS (73% vs 49%) 較佳，神經病變緩解更快 (4.6m vs 14.1m)。惟 Gr≥3 嗜中性白血球低下較高 (20% vs 8%)。須持續服藥，停藥防 IgM rebound。
+              </td>
+            </tr>
+            <tr>
+              <td><span class="badge b-pref">Preferred 首選</span></td>
+              <td><strong>Bendamustine + Rituximab (BR)</strong></td>
+              <td>
+                <strong>固定療程</strong>首選。StiL 研究中位 PFS <strong>69.5 個月</strong>（優於 R-CHOP 28.5 個月），Gr3/4 嗜中性白血球低下、感染與掉髮均較少；FILO 5 年 PFS 66.6%、OS 80.0%。建議考慮 PJP 預防；IgM ≥4000 注意 flare。
+              </td>
+            </tr>
+            <tr>
+              <td><span class="badge b-cat2b">Other Recommended</span></td>
+              <td>
+                <strong>Ibrutinib</strong> <span class="badge b-cat1">Cat 1</span><br>
+                <strong>Ibrutinib + Rituximab</strong> <span class="badge b-cat1">Cat 1</span><br>
+                <small style="color:var(--danger-text)">⚠️ 不可用於 LPL 相關類澱粉沉積症一線</small>
+              </td>
+              <td>
+                <strong>iNNOVATE Phase III</strong>（I+R vs R）：54m PFS 68% vs 25% (HR 0.25)，大幅降低 R 輸注反應。合併分析顯示 <code>CXCR4</code> 突變者用 <strong>I+R</strong> 48m PFS 顯著優於單藥 (72% vs 43%)。注意房顫 (16%)、高血壓與出血。
+              </td>
+            </tr>
+            <tr>
+              <td><span class="badge b-cat2b">Other Recommended</span></td>
+              <td>
+                <strong>Bortezomib/Cyclophosphamide/Dexamethasone + Rituximab (BDR-C)</strong><br>
+                <strong>Bortezomib/Dexamethasone + Rituximab (BDR)</strong>
+              </td>
+              <td>
+                歐洲隨機 Phase III 顯示 R-CD 加 bortezomib 2 年 PFS 80.6% vs 72.8%，首次反應更快 (3m vs 5.5m)。Bortezomib 務必採<strong>皮下、每週一次</strong>以減輕神經病變；必給帶狀皰疹預防。
+              </td>
+            </tr>
+            <tr>
+              <td><span class="badge b-cat2b">Other Recommended</span></td>
+              <td>
+                <strong>Carfilzomib/Dexamethasone + Rituximab (CaRD)</strong><br>
+                <strong>Ixazomib/Dexamethasone + Rituximab (IDR)</strong>
+              </td>
+              <td>
+                <strong>CaRD</strong>：ORR 87%、中位 PFS 46m，幾乎無顯著神經病變且不受 <code>MYD88</code> 影響，但須注意<strong>心肺毒性</strong>與 IgA/IgG 耗竭。<br>
+                <strong>IDR</strong>：全口服 PI 組合，ORR 96%、中位 PFS 40m，<strong>不受 <code>CXCR4</code> 突變影響</strong>。
+              </td>
+            </tr>
+            <tr>
+              <td><span class="badge b-cat2b">Other Recommended</span></td>
+              <td>
+                <strong>Cyclophosphamide/Dexamethasone + Rituximab (R-CD / DRC)</strong><br>
+                <strong>Cyclophosphamide/Prednisone + Rituximab (CP-R)</strong>
+              </td>
+              <td>
+                溫和且耐受度佳之化免療程（不傷神經，無 vincristine）。R-CD ORR 83–96%、中位 PFS 34m，反應不受 <code>MYD88</code> 影響；CP-R 嗜中性白血球低下發燒與神經病變顯著低於 R-CHOP/CVP-R。
+              </td>
+            </tr>
+            <tr>
+              <td><span class="badge b-cat2b">Other Recommended</span></td>
+              <td>
+                <strong>Bendamustine</strong>（單藥）<br>
+                <strong>Rituximab</strong>（單藥）
+              </td>
+              <td>
+                Bendamustine 單藥適用對 rituximab 不耐受者。Rituximab 單藥 ORR 25–45%，<strong>IgM flare 達 40–50%</strong>，但對輕度 <strong>IgM anti-MAG 周邊神經病變</strong>為合理選項。
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>🧭 一線治療後管理與追蹤流程 (WM/LPL-3)</h3>
+      <div class="flow-row">
+        <div class="flow-step">
+          <div class="step-label">1. 固定療程化免治療後</div>
+          <strong>觀察至「有症狀之疾病進展」</strong>：<br>
+          • 前 2 年：每 3 個月測 CBC、CMP、IgM<br>
+          • 第 3–5 年：每 4–6 個月<br>
+          • 第 5 年後：每 6–12 個月<br>
+          <em>⚠️ 單純 IgM 上升無症狀不應重啟治療。精選病人可考慮維持性 rituximab（StiL MAINTAIN 顯示 &gt;65 歲或高 IPSS 亞群可能受惠）。</em>
+        </div>
+        <div class="flow-step">
+          <div class="step-label">2. BTKi 治療中</div>
+          <strong>持續治療</strong>直至<strong>有症狀之疾病進展</strong>（須超越單純生化進展）或無法耐受之毒性。<br>
+          <em>⚠️ 停藥前請規劃銜接下一線方案，避免 IgM rebound。</em>
+        </div>
+        <div class="flow-step">
+          <div class="step-label">3. 持續症狀 / 無反應 / 復發</div>
+          • 固定療程若耐受良好且緩解持久，可考慮<strong>重複原療程</strong>（注意骨髓抑制累積毒性）。<br>
+          • 否則更換<strong>替代療法</strong>（見下章）。<br>
+          • 若出現<strong>組織學轉化 (DLBCL)</strong> → 轉照 <a href="https://lichiahans.github.io/bcell-lymphoma-nccn-guide/#sec-htbcel" target="_blank" rel="noopener">B 細胞淋巴瘤指引 ↗</a>。
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. PREVIOUSLY TREATED -->
+    <section class="card" id="previously-treated">
+      <div class="sec-header">
+        <h2>🔄 曾治療／復發難治型 WM/LPL 與造血幹細胞移植</h2>
+        <div class="sec-tags">
+          <span class="code-tag">WM/LPL-B (3 of 4)</span>
+          <span class="badge b-new">v1.2027 架構重整</span>
+        </div>
+      </div>
+
+      <div class="tabs" role="tablist">
+        <button class="tab-btn active" data-tab="rr-post-btki" type="button">曾用共價 BTKi 或 BTKi 禁忌</button>
+        <button class="tab-btn" data-tab="rr-no-btki" type="button">未曾使用共價 BTKi</button>
+        <button class="tab-btn" data-tab="rr-hct" type="button">造血幹細胞移植 (HCT)</button>
+      </div>
+
+      <!-- Tab 1 -->
+      <div class="tab-panel active" id="rr-post-btki">
+        <p>適用於<strong>曾接受共價 BTK 抑制劑</strong>（如 ibrutinib、zanubrutinib、acalabrutinib）或<strong>對 BTKi 有禁忌症</strong>之曾治療 WM/LPL 病人：</p>
+        <div class="grid-3">
+          <div class="box">
+            <h4>⭐ Preferred（首選）</h4>
+            <ul>
+              <li><strong>Bendamustine + Rituximab (BR)</strong>（R/R ORR 80–95%，中位 PFS 58m）</li>
+              <li><strong>Pirtobrutinib</strong>（高選擇性<strong>非共價可逆 BTKi</strong>；BRUIN 研究 MRR 68%，曾用 BTKi 者 MRR 64%，副作用停藥率僅 2%）</li>
+              <li><strong>Cyclophosphamide/Dexamethasone + Rituximab (R-CD)</strong>（R/R 中位 PFS 32m）</li>
+            </ul>
+          </div>
+          <div class="box">
+            <h4>✅ Other Recommended（其他推薦）</h4>
+            <ul>
+              <li><strong>Bortezomib/Cyclophosphamide/Dexamethasone + Rituximab</strong> <span class="badge b-new">v1.2027 新</span></li>
+              <li><strong>Bortezomib/Dexamethasone + Rituximab</strong></li>
+              <li><strong>Carfilzomib/Dexamethasone + Rituximab</strong> <span class="badge b-new">v1.2027 新</span></li>
+              <li><strong>Cyclophosphamide/Prednisone + Rituximab</strong></li>
+              <li><strong>Ixazomib/Dexamethasone + Rituximab</strong>（HOVON124 ORR 71%、中位 DOR 36m）</li>
+              <li><strong>Venetoclax</strong>（口服 BCL2i；中位追蹤 81m 中位 PFS 36m、TFS 43m，<strong>不受 <code>CXCR4</code> 影響</strong>，Gr3/4 嗜中性白血球低下 42–53%）</li>
+            </ul>
+          </div>
+          <div class="box">
+            <h4>🔎 Useful in Certain Circumstances</h4>
+            <ul>
+              <li><strong>Bendamustine</strong>（單藥）</li>
+              <li><strong>Cladribine ± Rituximab</strong> <span class="badge b-warn">轉化風險</span></li>
+              <li><strong>Everolimus</strong>（mTORi；ORR 73%、Gr3/4 毒性 67%）</li>
+              <li><strong>Fludarabine ± Rituximab</strong> <span class="badge b-warn">轉化風險</span></li>
+              <li><strong>Loncastuximab tesirine-lpyl</strong> <span class="badge b-new">v1.2027 新</span>（CD19 ADC；經 BTKi 與 rituximab 療程後，適用<strong>高風險疾病</strong>）</li>
+              <li><strong>Rituximab</strong>（單藥）</li>
+              <li><strong>R-CHOP</strong>（注意 vincristine 神經病變風險）</li>
+            </ul>
+          </div>
+        </div>
+        <div class="callout warn">
+          <strong>v1.2027 移除提醒：</strong><code>Fludarabine/Cyclophosphamide + Rituximab (FCR)</code> 已自指引移除。使用 <code>Cladribine</code> 或 <code>Fludarabine</code> 時須注意可能與疾病轉化及次發性 MDS/AML 相關。
+        </div>
+      </div>
+
+      <!-- Tab 2 -->
+      <div class="tab-panel" id="rr-no-btki">
+        <p>適用於<strong>未曾接受共價 BTK 抑制劑</strong>之復發／曾治療 WM/LPL 病人：</p>
+        <div class="grid-2">
+          <div class="box">
+            <h4>⭐ Preferred（首選）</h4>
+            <ul>
+              <li><strong>Zanubrutinib</strong> <span class="badge b-cat1">Category 1</span>（ASPEN 研究包含 R/R 族群，房顫較少、對 <code>CXCR4</code> 突變表現較優）</li>
+            </ul>
+          </div>
+          <div class="box">
+            <h4>✅ Other Recommended（其他推薦）</h4>
+            <ul>
+              <li><strong>Acalabrutinib</strong>（Phase II R/R 族群 24m PFS 82%、OS 89%）</li>
+              <li><strong>Ibrutinib</strong> <span class="badge b-cat1">Category 1</span>（R/R 5 年 PFS 54%、OS 87%）</li>
+              <li><strong>Ibrutinib + Rituximab</strong> <span class="badge b-cat1">Category 1</span>（iNNOVATE 研究）</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab 3 -->
+      <div class="tab-panel" id="rr-hct">
+        <div class="box">
+          <h4>🧬 造血幹細胞移植 (Hematopoietic Cell Transplant)</h4>
+          <ul>
+            <li>於<strong>精選復發病人</strong>（如年輕、多重復發、對化學免疫敏感但緩解期短或高風險者），HCT 可為適當選項：
+              <ul>
+                <li><strong>自體造血幹細胞移植 (Autologous HCT)</strong>：高劑量化療＋自體幹細胞救援（採集前應避免烷化劑與核苷類似物）。</li>
+                <li><strong>異體造血幹細胞移植 (Allogeneic HCT，骨髓清除性或非清除性)</strong>：理想上應於<strong>臨床試驗</strong>架構下執行。</li>
+              </ul>
+            </li>
+            <li>移植前處置與併發症詳見 <a href="https://lichiahans.github.io/hsct-nccn-guide/" target="_blank" rel="noopener">造血幹細胞移植 (HSCT) 個論指引 ↗</a>。</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. RESPONSE CRITERIA -->
+    <section class="card" id="response">
+      <div class="sec-header">
+        <h2>🎯 IWWM-11 療效評估標準與互動判定器</h2>
+        <div class="sec-tags">
+          <span class="code-tag">WM/LPL-C</span>
+          <span class="badge b-pref">IWWM-11 (2023)</span>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>療效分級</th>
+              <th>血清單株 IgM</th>
+              <th>血清 IgM 濃度變化</th>
+              <th>骨髓抽吸與切片</th>
+              <th>髓外病灶 (Extramedullary)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>完全緩解 (CR)</strong></td>
+              <td>SPEP 與 IFX 均陰性</td>
+              <td>正常範圍內</td>
+              <td>形態正常，無 LPL 侵犯證據</td>
+              <td>基線髓外病灶完全消失（淋巴結 ≤1.5 cm、脾臟 ≤15 cm、其他腫塊完全消退）</td>
+            </tr>
+            <tr>
+              <td><strong>極佳部分緩解 (VGPR)</strong></td>
+              <td>—</td>
+              <td><strong>下降 ≥90%</strong> 或恢復正常範圍</td>
+              <td>—</td>
+              <td>—</td>
+            </tr>
+            <tr>
+              <td><strong>部分緩解 (PR)</strong></td>
+              <td>—</td>
+              <td><strong>下降 ≥50% 至 &lt;90%</strong></td>
+              <td>—</td>
+              <td>—</td>
+            </tr>
+            <tr>
+              <td><strong>輕微緩解 (MR)</strong></td>
+              <td>—</td>
+              <td><strong>下降 ≥25% 至 &lt;50%</strong></td>
+              <td>—</td>
+              <td>—</td>
+            </tr>
+            <tr>
+              <td><strong>疾病穩定 (SD)</strong></td>
+              <td>—</td>
+              <td>下降 &lt;25% 至上升 &lt;25%</td>
+              <td>—</td>
+              <td>無進展症狀或徵象</td>
+            </tr>
+            <tr>
+              <td><strong>疾病進展 (PD)</strong></td>
+              <td>—</td>
+              <td>自最低點 (nadir) <strong>上升 ≥25% 且絕對值增加 ≥500 mg/dL</strong>；以 IgM 判定 PD 須<strong>連續 2 次 (back-to-back) 確認</strong></td>
+              <td>—</td>
+              <td>新病灶（任一軸 &gt;1.5 cm）、原髓外病灶任一軸增大 &gt;50% 且 &gt;1.5 cm，或轉化病灶（<strong>影像 PD 不須重複確認</strong>）</td>
+            </tr>
+            <tr>
+              <td><strong>無法評估 (NE)</strong></td>
+              <td>—</td>
+              <td>疑似 <strong>IgM flare</strong> 或 <strong>IgM rebound</strong>、資料缺失或檢驗報告異常</td>
+              <td>—</td>
+              <td>—</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="callout purple">
+        <strong>臨床解讀陷阱（IgM 與腫瘤負荷落差）：</strong><br>
+        • <strong>整體反應率 (ORR)</strong> = MR + PR + VGPR + CR；<strong>主要反應率 (MRR)</strong> = PR + VGPR + CR。<br>
+        • <code>Rituximab</code> 可引發持續數週至數月之 <strong>IgM flare</strong>（不視為 PD）；反之 <code>Bortezomib</code> 與 <code>Ibrutinib</code> 可獨立於腫瘤殺傷壓低 IgM。若血清 IgM 與臨床進展明顯不符，應考慮<strong>骨髓切片</strong>釐清實際腫瘤負荷。<br>
+        • 若 IgM 顯示反應但影像顯示 WM 相關進展（discordant response），應判定為 <strong>PD</strong>。
+      </div>
+
+      <h3>🧮 互動工具 3：IWWM-11 療效快速判定器</h3>
+      <div class="box">
+        <div class="calc-grid">
+          <div class="calc-field">
+            <label for="respBase">基線 IgM (mg/dL)</label>
+            <input type="number" id="respBase" value="4000" min="1" step="50" />
+          </div>
+          <div class="calc-field">
+            <label for="respNadir">治療後最低點 Nadir IgM (mg/dL)</label>
+            <input type="number" id="respNadir" value="1200" min="1" step="50" />
+          </div>
+          <div class="calc-field">
+            <label for="respCurr">目前 IgM (mg/dL)</label>
+            <input type="number" id="respCurr" value="1200" min="1" step="50" />
+          </div>
+          <div class="calc-field">
+            <label for="respExtra">影像／臨床／特殊情境</label>
+            <select id="respExtra">
+              <option value="none">無影像進展，無疑似 Flare/Rebound</option>
+              <option value="cr">SPEP/IFX 陰性 + IgM 正常 + 骨髓無 LPL + 髓外全消</option>
+              <option value="img-pd">影像證實新病灶(&gt;1.5cm)／增大&gt;50%／轉化</option>
+              <option value="flare">近期使用 Rituximab 疑似 IgM flare 或停 BTKi 疑似 rebound</option>
+            </select>
+          </div>
+        </div>
+        <div id="respOutput" class="callout ok" style="margin-bottom:0;"></div>
+      </div>
+    </section>
+
+    <!-- 8. WM-RELATED AMYLOIDOSIS -->
+    <section class="card" id="amyloidosis">
+      <div class="sec-header">
+        <h2>🫀 WM 相關全身性輕鏈類澱粉沉積症 (WM-Related SLCA)</h2>
+        <div class="sec-tags">
+          <span class="code-tag">WM/AL-1</span>
+          <span class="code-tag">WM/AL-2</span>
+          <span class="badge b-new">v1.2027 全新專章</span>
+          <a class="who-pill" href="https://lichiahans.github.io/who5-hematolymphoid-guide/#ch4-dep-hcd" target="_blank" rel="noopener">🌳 WHO 5th AL Amyloidosis ↗</a>
+        </div>
+      </div>
+
+      <div class="callout danger">
+        <strong>一線治療重要禁忌與警示：</strong><br>
+        1. <strong>BTKi（Ibrutinib / Zanubrutinib）不可用於 WM 相關類澱粉沉積症之一線治療！</strong>（歷史報告 ibrutinib 於 IgM 類澱粉反應差、耐受度不佳且存活期短）。<br>
+        2. 若血清 <strong>IgM ≥4000 mg/dL</strong>，初期療程應<strong>暫緩 Rituximab</strong>。<br>
+        3. 若出現顯著神經病變，應減量或停用 <code>bortezomib</code> 或 <code>ixazomib</code>（bortezomib 首選皮下每週一次）。
+      </div>
+
+      <div class="grid-2">
+        <div class="box">
+          <h4>💊 一線治療 (Primary Therapy for WM-Related SLCA)</h4>
+          <ul>
+            <li><strong>Bendamustine + Rituximab</strong></li>
+            <li><strong>Cyclophosphamide/Dexamethasone + Rituximab</strong></li>
+          </ul>
+          <h4>無顯著神經病變者可選用：</h4>
+          <ul>
+            <li><strong>Bortezomib/Cyclophosphamide/Dexamethasone + Rituximab</strong></li>
+            <li><strong>Bortezomib/Dexamethasone + Rituximab</strong></li>
+            <li><strong>Ixazomib/Dexamethasone + Rituximab</strong></li>
+          </ul>
+        </div>
+
+        <div class="box">
+          <h4>🔄 曾治療之 WM 相關 SLCA</h4>
+          <p style="font-size:13px;color:var(--text-muted);margin-top:0;"><em>⚠️ 復發／難治者應考慮<strong>重複骨髓切片</strong>確認底層單株細胞；若確認為<strong>漿細胞株 (plasma cell clone)</strong>，請轉照 NCCN Systemic Light Chain Amyloidosis 指引。</em></p>
+          <h4>⭐ Preferred（首選）</h4>
+          <ul>
+            <li><code>Bortezomib/Dexamethasone + Rituximab</code>（注意神經病變）</li>
+            <li><code>Bortezomib/Cyclophosphamide/Dexamethasone + Rituximab</code></li>
+            <li><code>Cyclophosphamide/Dexamethasone + Rituximab</code></li>
+            <li><code>Ixazomib/Dexamethasone + Rituximab</code></li>
+            <li><code>Bendamustine + Rituximab</code></li>
+            <li><code>Venetoclax</code></li>
+          </ul>
+          <h4>🔎 Useful in Certain Circumstances</h4>
+          <ul>
+            <li><strong>Zanubrutinib</strong>（數據有限，僅於選擇受限時考量；<strong>心臟類澱粉沉積症須格外謹慎</strong>）</li>
+            <li><strong>Pirtobrutinib</strong>（僅限對 zanubrutinib 不耐受或進展者；同樣須謹慎用於心臟類澱粉）</li>
+            <li><strong>Autologous HCT</strong>（調理方案可考慮 <code>melphalan</code> 或 <code>BEAM</code>）</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. BING-NEEL SYNDROME -->
+    <section class="card" id="bns">
+      <div class="sec-header">
+        <h2>🧠 Bing-Neel 症候群 (BNS) 診斷與處置</h2>
+        <div class="sec-tags">
+          <span class="code-tag">BNS-1</span>
+          <span class="badge b-new">v1.2027 新增 Pirtobrutinib</span>
+        </div>
+      </div>
+
+      <p>Bing-Neel 症候群為 WM 罕見併發症，係因淋巴漿細胞 (LPCs) 直接侵犯中樞神經系統 (CNS) 所致（常為晚期表現，但亦可於緩解期或初診時出現）。警訊症狀包括<strong>頭痛、癲癇、腦神經麻痺、肢體無力、非典型神經病變</strong>，臨床上須與<strong>高黏稠度症候群 (HVS)</strong> 鑑別。</p>
+
+      <div class="grid-2">
+        <div class="box">
+          <h4>🔬 檢查與診斷分類 (BNS-1)</h4>
+          <ul>
+            <li><strong>必做檢查 (Essential)</strong>：
+              <ul>
+                <li><strong>顯影劑增強腦部與全脊髓 MRI</strong>（可區分<strong>瀰漫型</strong>腦膜強化與<strong>腫塊型</strong>深部大腦半球病灶）。<br><em>⚠️ <strong>MRI 務必於腰椎穿刺前完成</strong>，避免穿刺造成偽腦膜強化！</em></li>
+                <li><strong>腰椎穿刺 CSF 分析</strong>：細胞學、多參數流式細胞儀、<code>IgH</code> 基因重排 PCR、<strong><code>MYD88 L265P</code> ASO-PCR</strong>。</li>
+              </ul>
+            </li>
+            <li><strong>選配檢查</strong>：受侵犯組織切片；同步骨髓抽吸切片做 <code>IgH</code> 重排與 <code>MYD88 L265P</code> ASO-PCR。</li>
+            <li><strong>確診 (Definitive Diagnosis)</strong>：CSF 或組織切片檢出與全身疾病表型相符之單株 B 細胞（不論 MRI 有無腦膜強化或腫塊）。</li>
+            <li><strong>疑似診斷 (Probable Diagnosis)</strong>：MRI 異常，但 CSF 或組織切片未檢出單株 B 細胞。</li>
+          </ul>
+        </div>
+
+        <div class="box">
+          <h4>💊 治療決策 (BNS-1)</h4>
+          <ul>
+            <li><strong>無症狀 (Asymptomatic)</strong> → <strong>觀察 (Observation)</strong>。</li>
+            <li><strong>有症狀 (Symptomatic)</strong>（若需同時控制全身疾病，上述方案均可加用 <strong><code>Rituximab</code></strong>）：
+              <ul>
+                <li><strong>⭐ Preferred（首選）</strong>：<code>Ibrutinib</code>、<code>Zanubrutinib</code>（具優異 CNS 穿透力）。</li>
+                <li><strong>✅ Other Recommended</strong>：<code>Bendamustine</code>、<code>Cytarabine</code>、<code>Fludarabine</code>、<strong><code>Pirtobrutinib</code></strong> <span class="badge b-new">v1.2027 新</span>。</li>
+                <li><strong>🔎 Useful in Certain Circumstances</strong>：<code>Intrathecal methotrexate</code>、<code>Methotrexate</code> <span class="badge b-new">v1.2027 移入</span>、<code>Radiotherapy</code>。</li>
+              </ul>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10. WHO 5TH & ABBREVIATIONS -->
+    <section class="card" id="who-abbr">
+      <div class="sec-header">
+        <h2>🌳 WHO 第 5 版分類直連與常用縮寫對照</h2>
+        <div class="sec-tags">
+          <span class="code-tag">WHO-HAEM5</span>
+          <span class="code-tag">ABBR-1</span>
+        </div>
+      </div>
+
+      <h3>🌳 WHO 第 5 版血液腫瘤分類網頁直連 (WHO-HAEM5)</h3>
+      <div class="who-grid">
+        <a class="who-card" href="https://lichiahans.github.io/who5-hematolymphoid-guide/#ch4-m-lpl" target="_blank" rel="noopener">
+          <span class="wc-title">Lymphoplasmacytic lymphoma (LPL / WM) ↗</span>
+          <span class="wc-sub">WHO 5th Essential / Desirable 診斷標準、MYD88 L265P 與 CXCR4 分子特徵</span>
+        </a>
+        <a class="who-card" href="https://lichiahans.github.io/who5-hematolymphoid-guide/#ch4-mgus" target="_blank" rel="noopener">
+          <span class="wc-title">IgM &amp; Non-IgM MGUS ↗</span>
+          <span class="wc-sub">鑑別診斷：單株 M 蛋白 &lt;30 g/L、骨髓浸潤 &lt;10% 且無終端器官損傷</span>
+        </a>
+        <a class="who-card" href="https://lichiahans.github.io/who5-hematolymphoid-guide/#ch4-cad" target="_blank" rel="noopener">
+          <span class="wc-title">Cold agglutinin disease (CAD) ↗</span>
+          <span class="wc-sub">WHO 5th 新獨立實體：MYD88 常陰性，須與 WM 繼發冷凝集素溶血鑑別</span>
+        </a>
+        <a class="who-card" href="https://lichiahans.github.io/who5-hematolymphoid-guide/#ch4-dep-hcd" target="_blank" rel="noopener">
+          <span class="wc-title">AL Amyloidosis / MIDD / 重鏈病 ↗</span>
+          <span class="wc-sub">剛果紅蘋果綠雙折光、LC-MS/MS 質譜分型與心腎器官評估</span>
+        </a>
+        <a class="who-card" href="https://lichiahans.github.io/who5-hematolymphoid-guide/#ch4-m-trans" target="_blank" rel="noopener">
+          <span class="wc-title">惰性 B 細胞淋巴瘤之高惡性度轉化 ↗</span>
+          <span class="wc-sub">LPL/WM 轉化為 DLBCL 之病理命名規範與株系相關性評估</span>
+        </a>
+        <a class="who-card" href="https://lichiahans.github.io/who5-hematolymphoid-guide/#ch4-m-mzl" target="_blank" rel="noopener">
+          <span class="wc-title">Marginal Zone Lymphoma (MZL) &amp; IgM MM ↗</span>
+          <span class="wc-sub">其他具漿細胞分化之成熟 B 細胞腫瘤鑑別要點</span>
+        </a>
+      </div>
+
+      <h3>📖 相關血液科個論直連</h3>
+      <div class="quick-bar" style="margin-bottom:14px;">
+        <a class="chip" href="https://lichiahans.github.io/mm-nccn-guide/#mgcs" target="_blank" rel="noopener">💊 多發性骨髓瘤 / MGCS 個論 ↗</a>
+        <a class="chip" href="https://lichiahans.github.io/bcell-lymphoma-nccn-guide/#sec-htbcel" target="_blank" rel="noopener">💊 B 細胞淋巴瘤（高惡性度轉化）↗</a>
+        <a class="chip" href="https://lichiahans.github.io/hsct-nccn-guide/" target="_blank" rel="noopener">🧬 造血幹細胞移植 (HSCT) 個論 ↗</a>
+        <a class="chip" href="https://lichiahans.github.io/hematology-portal/">🏠 血液科臨床資源入口網</a>
+      </div>
+
+      <h3>🔤 常用醫學縮寫速查 (ABBR-1)</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>縮寫</th>
+              <th>英文全稱</th>
+              <th>中文說明</th>
+              <th>縮寫</th>
+              <th>英文全稱</th>
+              <th>中文說明</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><code>ASO-PCR</code></td><td>Allele-specific oligonucleotide PCR</td><td>等位基因特異性寡核苷酸 PCR</td><td><code>LPL</code></td><td>Lymphoplasmacytic lymphoma</td><td>淋巴漿細胞淋巴瘤</td></tr>
+            <tr><td><code>BNS</code></td><td>Bing-Neel syndrome</td><td>Bing-Neel 症候群 (CNS 侵犯)</td><td><code>MAG</code></td><td>Myelin-associated glycoprotein</td><td>髓鞘相關糖蛋白</td></tr>
+            <tr><td><code>BTKi</code></td><td>Bruton's tyrosine kinase inhibitor</td><td>BTK 抑制劑</td><td><code>MGUS</code></td><td>Monoclonal gammopathy of undetermined significance</td><td>意義未明單株免疫球蛋白血症</td></tr>
+            <tr><td><code>CAD</code></td><td>Cold agglutinin disease</td><td>冷凝集素病</td><td><code>MR / MRR</code></td><td>Minor response / Major response rate</td><td>輕微緩解 / 主要反應率 (≥PR)</td></tr>
+            <tr><td><code>CR / VGPR / PR</code></td><td>Complete / Very good partial / Partial response</td><td>完全 / 極佳部分 / 部分緩解</td><td><code>MSS-WM</code></td><td>Modified Staging System for WM</td><td>改良型 WM 風險分期系統</td></tr>
+            <tr><td><code>FLC</code></td><td>Free light chain</td><td>游離輕鏈</td><td><code>NCS / EMG</code></td><td>Nerve conduction study / Electromyogram</td><td>神經傳導檢查 / 肌電圖</td></tr>
+            <tr><td><code>GM1</code></td><td>Monosialotetrahexosylganglioside</td><td>單唾液酸四己糖神經節苷脂</td><td><code>PJP</code></td><td>Pneumocystis jirovecii pneumonia</td><td>肺囊蟲肺炎</td></tr>
+            <tr><td><code>HCT</code></td><td>Hematopoietic cell transplant</td><td>造血幹細胞移植</td><td><code>SIFE / SPEP</code></td><td>Serum immunofixation / protein electrophoresis</td><td>血清免疫固定／蛋白電泳</td></tr>
+            <tr><td><code>HVS</code></td><td>Hyperviscosity syndrome</td><td>高黏稠度症候群</td><td><code>SLCA</code></td><td>Systemic light chain amyloidosis</td><td>全身性輕鏈類澱粉沉積症</td></tr>
+            <tr><td><code>IWWM</code></td><td>International Workshop on WM</td><td>國際華氏巨球蛋白血症工作坊</td><td><code>UIFE / UPEP</code></td><td>Urine immunofixation / protein electrophoresis</td><td>尿液免疫固定／蛋白電泳</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <div class="footer-note">
+      本網頁為臨床教學與速查整理，依據 NCCN Clinical Practice Guidelines in Oncology: Waldenström Macroglobulinemia / Lymphoplasmacytic Lymphoma (Version 1.2027 — August 11, 2026) 編譯。<br>
+      實際醫療決策請務必結合病人個別狀況並以官方最新原文指引為準。 · <a href="https://lichiahans.github.io/hematology-portal/" style="color:var(--primary);">回到血液科臨床資源入口網</a>
+    </div>
+  </main>
+
+  <button id="topBtn" type="button" aria-label="回到頂端">↑ 頂端</button>
+
+  <script>
+    // Theme toggle
+    const htmlEl = document.documentElement;
+    const themeBtn = document.getElementById('themeBtn');
+    function setTheme(theme) {
+      if (theme === 'dark') {
+        htmlEl.setAttribute('data-theme', 'dark');
+        themeBtn.textContent = '☀️ 淺色';
+      } else {
+        htmlEl.removeAttribute('data-theme');
+        themeBtn.textContent = '🌙 深色';
+      }
+      try { localStorage.setItem('wm-guide-theme', theme); } catch (_) {}
+    }
+    const savedTheme = (() => { try { return localStorage.getItem('wm-guide-theme'); } catch (_) { return null; } })();
+    if (savedTheme) setTheme(savedTheme);
+    else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) setTheme('dark');
+    themeBtn.addEventListener('click', () => setTheme(htmlEl.getAttribute('data-theme') === 'dark' ? 'light' : 'dark'));
+
+    // Mobile sidebar
+    const menuBtn = document.getElementById('menuBtn');
+    const sidebar = document.getElementById('sidebar');
+    menuBtn.addEventListener('click', () => sidebar.classList.toggle('open'));
+    document.querySelectorAll('.nav-link').forEach(a => a.addEventListener('click', () => sidebar.classList.remove('open')));
+
+    // Tabs
+    document.querySelectorAll('.tabs').forEach(tabBar => {
+      const btns = tabBar.querySelectorAll('.tab-btn');
+      btns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          const targetId = btn.dataset.tab;
+          btns.forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          btns.forEach(b => {
+            const p = document.getElementById(b.dataset.tab);
+            if (p) {
+              const isAct = b.dataset.tab === targetId;
+              p.classList.toggle('active', isAct);
+              p.style.display = isAct ? 'block' : 'none';
+            }
+          });
+        });
+      });
+    });
+
+    // Interactive Tool 1: MSS-WM Calculator
+    const mssAge = document.getElementById('mssAge');
+    const mssLdh = document.getElementById('mssLdh');
+    const mssAlb = document.getElementById('mssAlb');
+    const mssOutput = document.getElementById('mssOutput');
+
+    function updateMss() {
+      const score = parseInt(mssAge.value, 10) + parseInt(mssLdh.value, 10) + parseInt(mssAlb.value, 10);
+      let risk = 'Low（低風險）';
+      let cls = 'callout ok';
+      if (score === 1) { risk = 'Low-Intermediate（低中風險）'; cls = 'callout info'; }
+      else if (score === 2) { risk = 'Intermediate（中風險）'; cls = 'callout warn'; }
+      else if (score >= 3) { risk = 'High（高風險）'; cls = 'callout danger'; }
+      mssOutput.className = cls;
+      mssOutput.innerHTML = `<strong>MSS-WM 總分：${score} 分 → ${risk}</strong><br>
+        • 計分規則：Age 66–75 (+1)、Age &gt;75 (+2)、Elevated LDH (+2)、Albumin &lt;3.5 g/dL (+1)。<br>
+        • 分層對照：0 = Low ｜ 1 = Low-Intermediate ｜ 2 = Intermediate ｜ ≥3 = High（Zanwar et al., JCO 2024）。`;
+    }
+    [mssAge, mssLdh, mssAlb].forEach(el => el.addEventListener('change', updateMss));
+    updateMss();
+
+    // Interactive Tool 2: IgM Action Helper
+    const igmLevel = document.getElementById('igmLevel');
+    const igmSymp = document.getElementById('igmSymp');
+    const igmRitux = document.getElementById('igmRitux');
+    const igmOutput = document.getElementById('igmOutput');
+
+    function updateIgmHelper() {
+      const val = parseFloat(igmLevel.value) || 0;
+      const symp = igmSymp.value === 'yes';
+      const ritux = igmRitux.value === 'yes';
+      const notes = [];
+      let cls = 'callout ok';
+
+      if (symp) {
+        cls = 'callout danger';
+        notes.push('🚨 <strong>立即優先執行血漿置換術 (Plasmapheresis)</strong>，隨後儘速開始系統性治療；如需輸注 RBC，務必於血漿置換後執行。');
+      }
+      if (val > 6000) {
+        cls = 'callout danger';
+        notes.push('🔴 <strong>血清 IgM &gt;6000 mg/dL</strong>：即使無症狀，亦已達 NCCN <strong>啟動治療適應症</strong>！');
+      }
+      if (val >= 4000 && ritux) {
+        if (cls !== 'callout danger') cls = 'callout warn';
+        notes.push('⚠️ <strong>IgM ≥4000 mg/dL 且計畫使用 Rituximab</strong>：應先考慮預防性血漿置換，或於初期療程<strong>暫緩 Rituximab</strong>，以防 IgM flare 誘發高黏稠度。');
+      }
+      if (val >= 3000) {
+        if (cls === 'callout ok') cls = 'callout info';
+        notes.push('👁️ <strong>IgM ≥3000 mg/dL (≥3.0 g/dL)</strong>：建議安排<strong>眼底視網膜檢查</strong>（無症狀追蹤者每年一次）。');
+      }
+      if (notes.length === 0) {
+        notes.push('🟢 目前 IgM &lt;3000 mg/dL 且無高黏稠度症狀：無需預防性血漿置換；依其他症狀與風險分層決定追蹤或治療。');
+      }
+      igmOutput.className = cls;
+      igmOutput.innerHTML = notes.join('<br>');
+    }
+    [igmLevel, igmSymp, igmRitux].forEach(el => {
+      el.addEventListener('input', updateIgmHelper);
+      el.addEventListener('change', updateIgmHelper);
+    });
+    updateIgmHelper();
+
+    // Interactive Tool 3: IWWM-11 Response Helper
+    const respBase = document.getElementById('respBase');
+    const respNadir = document.getElementById('respNadir');
+    const respCurr = document.getElementById('respCurr');
+    const respExtra = document.getElementById('respExtra');
+    const respOutput = document.getElementById('respOutput');
+
+    function updateResp() {
+      const base = parseFloat(respBase.value) || 1;
+      const nadir = parseFloat(respNadir.value) || 1;
+      const curr = parseFloat(respCurr.value) || 0;
+      const extra = respExtra.value;
+
+      if (extra === 'flare') {
+        respOutput.className = 'callout purple';
+        respOutput.innerHTML = `<strong>🟣 無法評估 (NE — Nonevaluable)</strong><br>疑似治療相關 <strong>IgM flare</strong>（Rituximab）或 <strong>IgM rebound</strong>（停用 BTKi），<strong>不可判定為 PD</strong>；請持續追蹤或視臨床需要做骨髓切片釐清。`;
+        return;
+      }
+      if (extra === 'img-pd') {
+        respOutput.className = 'callout danger';
+        respOutput.innerHTML = `<strong>🔴 疾病進展 (PD — Progressive Disease)</strong><br>影像證實新病灶 (&gt;1.5 cm)、原髓外病灶增大 &gt;50% 且 &gt;1.5 cm 或轉化病灶 → <strong>直接判定為 PD（不須重複確認）</strong>，即使 IgM 顯示反應仍以 PD 論。`;
+        return;
+      }
+      if (extra === 'cr') {
+        respOutput.className = 'callout ok';
+        respOutput.innerHTML = `<strong>🟢 完全緩解 (CR — Complete Response)</strong><br>符合 SPEP/IFX 陰性、血清 IgM 正常、骨髓無 LPL 侵犯且基線髓外病灶完全消退（淋巴結 ≤1.5 cm、脾臟 ≤15 cm）。`;
+        return;
+      }
+
+      const incFromNadirPct = ((curr - nadir) / nadir) * 100;
+      const incFromNadirAbs = curr - nadir;
+      const redFromBasePct = ((base - curr) / base) * 100;
+
+      if (incFromNadirPct >= 25 && incFromNadirAbs >= 500) {
+        respOutput.className = 'callout danger';
+        respOutput.innerHTML = `<strong>🔴 符合生化疾病進展條件 (PD)</strong>：較最低點上升 <strong>+${incFromNadirPct.toFixed(1)}%</strong>（絕對值 <strong>+${incFromNadirAbs.toFixed(0)} mg/dL</strong>）。<br>
+          ⚠️ <em>以血清 IgM 判定 PD 務必經<strong>連續 2 次 (back-to-back)</strong> 檢測確認；若無症狀，單純生化進展不代表必須立即重啟治療。</em>`;
+      } else if (redFromBasePct >= 90) {
+        respOutput.className = 'callout ok';
+        respOutput.innerHTML = `<strong>🟢 極佳部分緩解 (VGPR)</strong>：較基線下降 <strong>${redFromBasePct.toFixed(1)}%</strong>（≥90%）；屬主要反應 (Major Response)。`;
+      } else if (redFromBasePct >= 50) {
+        respOutput.className = 'callout ok';
+        respOutput.innerHTML = `<strong>🟢 部分緩解 (PR)</strong>：較基線下降 <strong>${redFromBasePct.toFixed(1)}%</strong>（≥50% 至 &lt;90%）；屬主要反應 (Major Response)。`;
+      } else if (redFromBasePct >= 25) {
+        respOutput.className = 'callout info';
+        respOutput.innerHTML = `<strong>🔵 輕微緩解 (MR)</strong>：較基線下降 <strong>${redFromBasePct.toFixed(1)}%</strong>（≥25% 至 &lt;50%）；計入整體反應率 (ORR)。`;
+      } else {
+        respOutput.className = 'callout warn';
+        respOutput.innerHTML = `<strong>🟡 疾病穩定 (SD)</strong>：較基線變化 <strong>${redFromBasePct >= 0 ? '-' : '+'}${Math.abs(redFromBasePct).toFixed(1)}%</strong>（未達 ≥25% 下降，亦未達 PD 門檻）。`;
+      }
+    }
+    [respBase, respNadir, respCurr, respExtra].forEach(el => {
+      el.addEventListener('input', updateResp);
+      el.addEventListener('change', updateResp);
+    });
+    updateResp();
+
+    // Active Nav Highlight & Back to Top
+    const sections = document.querySelectorAll('section.card');
+    const navLinks = document.querySelectorAll('.nav-link');
+    const topBtn = document.getElementById('topBtn');
+    window.addEventListener('scroll', () => {
+      topBtn.style.display = window.scrollY > 400 ? 'block' : 'none';
+      let current = '';
+      sections.forEach(sec => {
+        if (window.scrollY >= sec.offsetTop - 110) current = sec.id;
+      });
+      navLinks.forEach(link => {
+        link.classList.toggle('active', link.getAttribute('href') === '#' + current);
+      });
+    });
+    topBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+    // Instant Full-Text Search & Highlight
+    const searchInput = document.getElementById('searchInput');
+    const searchClear = document.getElementById('searchClear');
+    const searchCount = document.getElementById('searchCount');
+    const contentRoot = document.getElementById('contentRoot');
+
+    function clearHighlights() {
+      contentRoot.querySelectorAll('mark.hl').forEach(m => {
+        const parent = m.parentNode;
+        parent.replaceChild(document.createTextNode(m.textContent), m);
+        parent.normalize();
+      });
+    }
+
+    function performSearch() {
+      const q = searchInput.value.trim();
+      clearHighlights();
+      searchClear.style.display = q ? 'block' : 'none';
+      if (!q) {
+        sections.forEach(s => s.style.display = '');
+        searchCount.textContent = '';
+        return;
+      }
+      const regex = new RegExp(q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'gi');
+      let totalMatches = 0;
+      let firstMark = null;
+
+      sections.forEach(sec => {
+        sec.querySelectorAll('.tab-panel').forEach(p => { p.classList.add('active'); p.style.display = 'block'; });
+        let secMatches = 0;
+        const walker = document.createTreeWalker(sec, NodeFilter.SHOW_TEXT, {
+          acceptNode: node => {
+            if (!node.nodeValue.trim()) return NodeFilter.FILTER_REJECT;
+            const tag = node.parentNode.tagName;
+            if (tag === 'SCRIPT' || tag === 'STYLE' || tag === 'OPTION') return NodeFilter.FILTER_REJECT;
+            return regex.test(node.nodeValue) ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT;
+          }
+        });
+        const nodes = [];
+        let n;
+        while ((n = walker.nextNode())) nodes.push(n);
+        nodes.forEach(textNode => {
+          const frag = document.createDocumentFragment();
+          let lastIdx = 0;
+          const str = textNode.nodeValue;
+          regex.lastIndex = 0;
+          let m;
+          while ((m = regex.exec(str)) !== null) {
+            if (m.index > lastIdx) frag.appendChild(document.createTextNode(str.slice(lastIdx, m.index)));
+            const mark = document.createElement('mark');
+            mark.className = 'hl';
+            mark.textContent = m[0];
+            frag.appendChild(mark);
+            if (!firstMark) firstMark = mark;
+            secMatches++;
+            totalMatches++;
+            lastIdx = m.index + m[0].length;
+          }
+          if (lastIdx < str.length) frag.appendChild(document.createTextNode(str.slice(lastIdx)));
+          textNode.parentNode.replaceChild(frag, textNode);
+        });
+        sec.style.display = secMatches > 0 ? '' : 'none';
+      });
+
+      searchCount.textContent = totalMatches > 0 ? `${totalMatches} 筆符合` : '無符合結果';
+      if (firstMark) firstMark.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+
+    let debounce;
+    searchInput.addEventListener('input', () => {
+      clearTimeout(debounce);
+      debounce = setTimeout(performSearch, 200);
+    });
+    searchClear.addEventListener('click', () => {
+      searchInput.value = '';
+      performSearch();
+      searchInput.focus();
+    });
+    document.addEventListener('keydown', e => {
+      if (e.key === '/' && document.activeElement !== searchInput) {
+        e.preventDefault();
+        searchInput.focus();
+      }
+    });
+  </script>
+</body>
+</html>
